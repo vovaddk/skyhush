@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from skyhush.detector import GateConfig, ModelCard
-from skyhush.service.app import STATIONS, create_app
+from skyhush.service.app import STATIONS, create_app, parse_node_tokens
 from skyhush.service.book import AlertBook, BookConfig
 from skyhush.service.schema import DetectionEvent, Heartbeat, WindowReading
 
@@ -154,6 +154,39 @@ def test_old_alerts_are_forgotten_but_active_ones_stay() -> None:
     assert [a.nodes for a in book.alerts()] == [["alder"], ["fir"]]
 
 
+def test_a_new_station_asks_for_a_new_acknowledgement(book: AlertBook) -> None:
+    book.ingest(event("alder", "d1", "opened", 100), 100)
+    book.acknowledge(book.alerts()[0].id, 101)
+    book.ingest(event("alder", "d1", "closed", 102), 102)
+    book.ingest(event("alder", "d2", "opened", 104), 104)
+    assert book.alerts()[0].acknowledged_at == 101  # same station, nothing new to see
+    book.ingest(event("birch", "d3", "opened", 105), 105)
+    (alert,) = book.alerts()
+    assert alert.nodes == ["alder", "birch"] and alert.acknowledged_at is None
+
+
+def test_one_node_cannot_use_up_the_event_ids_of_another(book: AlertBook) -> None:
+    assert book.ingest(event("alder", "d", "opened", 100, event_id="same"), 100)
+    assert book.ingest(event("birch", "d", "opened", 100, event_id="same"), 100)
+
+
+def test_one_long_alert_stays_small_and_keeps_its_summary(book: AlertBook) -> None:
+    book.ingest(event("alder", "first", "opened", 100, 0.99), 100)
+    for i in range(300):
+        book.ingest(event("alder", f"d{i}", "opened", 101 + i, 0.8), 101 + i)
+        book.ingest(event("alder", f"d{i}", "closed", 101 + i, 0.8), 101 + i)
+    (alert,) = book.alerts()
+    assert (alert.opened_at, alert.last_heard_at, alert.peak_probability) == (100, 400, 0.99)
+    assert len(book._detections) == book.config.kept_per_node_and_alert  # pyright: ignore[reportPrivateUsage]
+
+
+def test_a_node_cannot_hold_many_alerts_open(book: AlertBook) -> None:
+    for i in range(300):
+        book.ingest(event("alder", f"d{i}", "opened", 100 * i), 100_000)
+    assert sum(a.status == "active" for a in book.alerts()) == book.config.open_per_node
+    assert len(book.alerts()) <= book.config.kept_alerts + 1
+
+
 def test_node_health_follows_the_last_message(book: AlertBook) -> None:
     beat = Heartbeat(
         node_id="alder", sent_at=97, level_dbfs=-40, inference_ms=2,
@@ -174,7 +207,9 @@ def test_node_health_follows_the_last_message(book: AlertBook) -> None:
 @pytest.fixture
 def client() -> TestClient:
     card = ModelCard("test", "synthetic audio only", True, GateConfig.at(1.0))
-    return TestClient(create_app(card, node_token="secret", clock=lambda: 1000.0))
+    return TestClient(
+        create_app(card, node_tokens={"alder": "secret", "birch": "other"}, clock=lambda: 1000.0)
+    )
 
 
 def post(client: TestClient, *events: DetectionEvent, token: str = "secret") -> tuple[int, object]:
@@ -192,16 +227,44 @@ def test_api_ingest_state_and_acknowledge(client: TestClient) -> None:
     state = client.get("/api/state").json()
     assert state["synthetic"] is True and state["duplicates_dropped"] == 1
     alert_id = state["alerts"][0]["id"]
-    assert client.post(f"/api/alerts/{alert_id}/ack").status_code == 204
+    url, own = f"/api/alerts/{alert_id}/ack", {"X-Requested-With": "skyhush"}
+    assert client.post(url).status_code == 403  # what a form on another website could send
+    assert client.get("/api/state").json()["alerts"][0]["acknowledged_at"] is None
+    assert client.post(url, headers=own).status_code == 204
     assert client.get("/api/state").json()["alerts"][0]["acknowledged_at"] == 1000
-    assert client.post("/api/alerts/A9999/ack").status_code == 404
+    assert client.post("/api/alerts/A9999/ack", headers=own).status_code == 404
 
 
 def test_api_refuses_bad_input(client: TestClient) -> None:
-    good, unknown = event("alder", "d", "opened", 1), event("nowhere", "d", "opened", 1)
+    good = event("alder", "d", "opened", 1)
     assert post(client, good, token="wrong")[0] == 401
-    assert post(client, good, unknown)[0] == 404
-    assert client.get("/api/state").json()["alerts"] == []  # the batch was all or nothing
     body = {"events": [good.model_dump() | {"probability": 1.5}]}
     headers = {"X-Node-Token": "secret"}
     assert client.post("/api/events", json=body, headers=headers).status_code == 422
+
+
+def test_a_batch_with_an_unknown_station_is_refused_as_a_whole() -> None:
+    card = ModelCard("test", "synthetic audio only", True, GateConfig.at(1.0))
+    open_client = TestClient(create_app(card, clock=lambda: 1000.0))
+    good, unknown = event("alder", "d", "opened", 1), event("nowhere", "d", "opened", 1)
+    assert post(open_client, good, unknown)[0] == 404
+    assert open_client.get("/api/state").json()["alerts"] == []
+
+
+def test_a_station_cannot_report_for_another(client: TestClient) -> None:
+    own, forged = event("alder", "d", "opened", 1000), event("birch", "d", "opened", 1000)
+    assert post(client, own, forged)[0] == 403
+    assert client.get("/api/state").json()["alerts"] == []
+    assert post(client, forged, token="other")[0] == 200
+    beat = {"node_id": "birch", "sent_at": 1000, "level_dbfs": -40, "inference_ms": 2}
+    for token, status in (("secret", 403), ("other", 204)):
+        headers = {"X-Node-Token": token}
+        answer = client.post("/api/heartbeats", json=beat | {"readings": []}, headers=headers)
+        assert answer.status_code == status
+
+
+def test_node_tokens_are_read_strictly() -> None:
+    assert parse_node_tokens("alder=a, birch=b=") == {"alder": "a", "birch": "b="}
+    for bad in ("", "alder", "alder=", "nowhere=a", "alder=a,alder=b", "alder=a,birch=a"):
+        with pytest.raises(ValueError, match="distinct token"):
+            parse_node_tokens(bad)

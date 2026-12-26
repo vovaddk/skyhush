@@ -31,11 +31,23 @@ STATIONS = [
 ]
 
 
+def parse_node_tokens(text: str, stations: list[Station] | None = None) -> dict[str, str]:
+    """Read "alder=token,birch=token". Refuses gaps, repeats and unknown stations."""
+    known = {s.id for s in stations or STATIONS}
+    tokens: dict[str, str] = {}
+    for entry in text.split(","):
+        station, _, token = (part.strip() for part in entry.partition("="))
+        if station not in known or station in tokens or not token or token in tokens.values():
+            raise ValueError(f"needs one distinct token per known station, problem at {station!r}")
+        tokens[station] = token
+    return tokens
+
+
 def create_app(
     card: ModelCard,
     *,
     stations: list[Station] | None = None,
-    node_token: str | None = None,
+    node_tokens: dict[str, str] | None = None,
     dashboard: Path | None = None,
     clock: Callable[[], float] = time.time,
 ) -> FastAPI:
@@ -43,11 +55,27 @@ def create_app(
     book = AlertBook(stations or STATIONS)
     app.state.book = book
 
-    def require_node(x_node_token: Annotated[str | None, Header()] = None) -> None:
-        if node_token and not secrets.compare_digest(
-            (x_node_token or "").encode(), node_token.encode()
-        ):
+    def sender(x_node_token: Annotated[str | None, Header()] = None) -> str | None:
+        """The station that owns the presented token, or None if tokens are not in use."""
+        if node_tokens is None:
+            return None
+        given = (x_node_token or "").encode()
+        owner = None
+        for station, token in node_tokens.items():
+            if secrets.compare_digest(given, token.encode()):
+                owner = station
+        if owner is None:
             raise HTTPException(401, "missing or wrong X-Node-Token")
+        return owner
+
+    def require_own(sent_by: str | None, *node_ids: str) -> None:
+        if sent_by is not None and any(node_id != sent_by for node_id in node_ids):
+            raise HTTPException(403, "a station can only report for itself")
+
+    def from_dashboard(x_requested_with: Annotated[str | None, Header()] = None) -> None:
+        """Another website cannot add this header, because the service allows no other origin."""
+        if x_requested_with != "skyhush":
+            raise HTTPException(403, "missing X-Requested-With: skyhush")
 
     def snapshot() -> Snapshot:
         now = clock()
@@ -67,8 +95,11 @@ def create_app(
     async def healthz() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.post("/api/events", dependencies=[Depends(require_node)])
-    async def events(batch: EventBatch) -> IngestResult:
+    @app.post("/api/events")
+    async def events(
+        batch: EventBatch, sent_by: Annotated[str | None, Depends(sender)]
+    ) -> IngestResult:
+        require_own(sent_by, *(event.node_id for event in batch.events))
         now = clock()
         try:
             book.check_stations(batch.events)  # all or nothing, so a node can resend the batch
@@ -77,8 +108,9 @@ def create_app(
         accepted = sum(book.ingest(event, now) for event in batch.events)
         return IngestResult(accepted=accepted, duplicates=len(batch.events) - accepted)
 
-    @app.post("/api/heartbeats", status_code=204, dependencies=[Depends(require_node)])
-    async def heartbeats(beat: Heartbeat) -> None:
+    @app.post("/api/heartbeats", status_code=204)
+    async def heartbeats(beat: Heartbeat, sent_by: Annotated[str | None, Depends(sender)]) -> None:
+        require_own(sent_by, beat.node_id)
         try:
             book.heartbeat(beat, clock())
         except UnknownStation as error:
@@ -94,7 +126,7 @@ def create_app(
             yield ServerSentEvent(data=snapshot(), event="snapshot", retry=2000)
             await asyncio.sleep(STREAM_INTERVAL_S)
 
-    @app.post("/api/alerts/{alert_id}/ack", status_code=204)
+    @app.post("/api/alerts/{alert_id}/ack", status_code=204, dependencies=[Depends(from_dashboard)])
     async def acknowledge(alert_id: str) -> None:
         try:
             book.acknowledge(alert_id, clock())

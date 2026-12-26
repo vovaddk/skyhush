@@ -26,6 +26,8 @@ class BookConfig:
     trace_step_s: float = 0.5
     remembered_events: int = 10_000
     kept_alerts: int = 100
+    open_per_node: int = 8
+    kept_per_node_and_alert: int = 10
 
 
 class UnknownStation(LookupError):
@@ -39,6 +41,7 @@ class UnknownAlert(LookupError):
 @dataclass
 class _Detection:
     node_id: str
+    detection_id: str
     alert_id: str
     opened_at: float
     last_at: float
@@ -94,7 +97,7 @@ class AlertBook:
     def __init__(self, stations: Iterable[Station], config: BookConfig | None = None) -> None:
         self.config = config or BookConfig()
         self._nodes = {s.id: _Node(s) for s in stations}
-        self._seen: OrderedDict[str, None] = OrderedDict()
+        self._seen: OrderedDict[tuple[str, str], None] = OrderedDict()
         self._detections: dict[tuple[str, str], _Detection] = {}
         self._alerts: OrderedDict[str, _Alert] = OrderedDict()
         self._next_alert = 1
@@ -127,10 +130,11 @@ class AlertBook:
         """Apply one event. Returns False for a repeat."""
         node = self._node(event.node_id)
         node.seen_at = now
-        if event.event_id in self._seen:
+        seen = (event.node_id, event.event_id)  # one node cannot use up the IDs of another
+        if seen in self._seen:
             self.duplicates_dropped += 1
             return False
-        self._seen[event.event_id] = None
+        self._seen[seen] = None
         if len(self._seen) > self.config.remembered_events:
             self._seen.popitem(last=False)
 
@@ -140,7 +144,9 @@ class AlertBook:
         detection = self._detections.get(key)
         if detection is None:
             alert = self._new_alert()
-            detection = _Detection(event.node_id, alert.id, at, at, now, event.probability)
+            detection = _Detection(
+                event.node_id, event.detection_id, alert.id, at, at, now, event.probability
+            )
             alert.detections.append(detection)
             self._detections[key] = detection
         detection.opened_at = min(detection.opened_at, at)
@@ -151,8 +157,38 @@ class AlertBook:
             detection.closed_at, detection.lost = at, False
         elif detection.lost:
             detection.closed_at, detection.lost = None, False  # the node came back
+        self._limit_open(event.node_id)
         self._join_linked_alerts(detection)
+        self._compact(self._alerts[detection.alert_id])
         return True
+
+    def _limit_open(self, node_id: str) -> None:
+        """A real node has one open detection at a time. Close the quietest of too many."""
+        still_open = sorted(
+            (d for d in self._detections.values() if d.node_id == node_id and d.closed_at is None),
+            key=lambda d: d.received_at,
+        )
+        for detection in still_open[: -self.config.open_per_node]:
+            detection.closed_at, detection.lost = detection.last_at, True
+
+    def _compact(self, alert: _Alert) -> None:
+        """Fold a node's oldest detections together, so that one long alert cannot grow forever."""
+        for node_id in alert.nodes:
+            own = sorted(
+                (d for d in alert.detections if d.node_id == node_id), key=lambda d: d.received_at
+            )
+            while len(own) > self.config.kept_per_node_and_alert:
+                old, into = own.pop(0), own[1]
+                into.opened_at = min(into.opened_at, old.opened_at)
+                into.last_at = max(into.last_at, old.last_at)
+                into.peak = max(into.peak, old.peak)
+                if into.closed_at is None or old.closed_at is None:
+                    into.closed_at, into.lost = None, False
+                else:
+                    into.closed_at = max(into.closed_at, old.closed_at)
+                    into.lost = into.lost or old.lost
+                alert.detections.remove(old)
+                del self._detections[old.node_id, old.detection_id]
 
     def _new_alert(self) -> _Alert:
         alert = _Alert(f"A{self._next_alert:04d}")
@@ -161,7 +197,11 @@ class AlertBook:
         return alert
 
     def _join_linked_alerts(self, detection: _Detection) -> None:
-        """Merge every alert this detection now touches into the oldest of them."""
+        """Merge every alert this detection now touches into the oldest of them.
+
+        An acknowledgement covers the stations the operator saw. If the merge adds another one,
+        the alert asks for attention again.
+        """
         touched = [
             alert
             for alert in self._alerts.values()
@@ -169,12 +209,15 @@ class AlertBook:
             or any(self._linked(detection, other) for other in alert.detections)
         ]
         keep, *rest = touched
+        acknowledged = [a for a in touched if a.acknowledged_at is not None]
+        covered = {node for a in acknowledged for node in a.nodes}
         for alert in rest:
             for moved in alert.detections:
                 moved.alert_id = keep.id
             keep.detections += alert.detections
-            keep.acknowledged_at = keep.acknowledged_at or alert.acknowledged_at
             del self._alerts[alert.id]
+        times = [a.acknowledged_at for a in acknowledged if a.acknowledged_at is not None]
+        keep.acknowledged_at = min(times) if times and covered.issuperset(keep.nodes) else None
 
     def _linked(self, a: _Detection, b: _Detection) -> bool:
         gap = max(a.opened_at, b.opened_at) - min(a.last_at, b.last_at)

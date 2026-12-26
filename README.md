@@ -130,8 +130,9 @@ gate class as the node.
 **Alerts.** Two detections are linked if their stations are within 2.5 km and their times within
 20 s. Everything connected through such links is one alert, so the result does not depend on the
 order in which events arrive. Two stations make it "confirmed". An event that arrives twice counts
-once. If a station dies while it is reporting, its detection ends after 10 s and the alert
-says that contact was lost.
+once. An acknowledgement covers the stations that were on screen, so an alert that reaches another
+station asks for attention again. If a station dies while it is reporting, its detection ends after
+10 s and the alert says that contact was lost.
 
 ## A bug worth knowing about
 
@@ -164,9 +165,12 @@ and ESC-50 and AeroSonicDB, which are non-commercial.
 
 ## What was checked and what was not
 
-Checked by running it, on one Windows 11 laptop:
+Checked on every push by GitHub Actions: lint, types and tests on Linux and Windows, the whole
+pipeline on a small synthetic set, and the Docker image, which has to raise an alert.
 
-- Lint, formatting, strict type checking and 79 Python tests, on Python 3.12 and 3.13. Six
+Checked by hand, on one Windows 11 laptop:
+
+- Lint, formatting, strict type checking and 86 Python tests, on Python 3.12 and 3.13. Six
   dashboard tests, its lint and its build.
 - The commands under "Try it" and the commands of the lint, test, pipeline and dashboard CI jobs, in
   a clean copy without build output, data or installed packages. The demo ran there without PyTorch.
@@ -177,8 +181,6 @@ Checked by running it, on one Windows 11 laptop:
 Not checked:
 
 - **Any real recording, any real microphone and any real drone.**
-- The Docker image and `compose.yaml`. They have never been built.
-- The GitHub Actions workflow itself, and with it Linux.
 - Training on a graphics card (`--extra cuda`).
 - Runs longer than two minutes, and more than six stations.
 
@@ -199,8 +201,11 @@ then at http://localhost:5190.
 ## Limits
 
 - The service keeps its state in memory. A restart forgets alerts and seen event IDs.
-- Node requests can require a shared token (`SKYHUSH_NODE_TOKEN` with `skyhush serve`).
-  Reading the dashboard and acknowledging an alert need no login, so keep it on a private network.
+- Each station can have its own token: `SKYHUSH_NODE_TOKENS="alder=...,birch=..."` with
+  `skyhush serve`. A station can then report only for itself. Without the variable anyone who
+  reaches the service can post events.
+- Reading the dashboard and acknowledging an alert need no login, so keep it on a private network.
+  A form on another website cannot acknowledge an alert, but anyone on the network can.
 - Links chain. Two drones passing at the same time near neighbouring stations become one alert.
 - Station names and positions are invented.
 

@@ -70,6 +70,7 @@ export function useSnapshot(): { snapshot: Snapshot | null; live: boolean } {
 export async function acknowledge(alertId: string): Promise<void> {
   const response = await fetch(`/api/alerts/${encodeURIComponent(alertId)}/ack`, {
     method: "POST",
+    headers: { "X-Requested-With": "skyhush" },
   });
   if (!response.ok) throw new Error(`The service answered ${response.status}`);
 }

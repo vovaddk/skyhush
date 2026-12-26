@@ -80,10 +80,14 @@ def _serve(args: argparse.Namespace) -> None:
     import uvicorn
 
     from skyhush.detector import ModelCard
-    from skyhush.service.app import create_app
+    from skyhush.service.app import create_app, parse_node_tokens
 
-    token = os.environ.get("SKYHUSH_NODE_TOKEN")
-    app = create_app(ModelCard.load(args.model), node_token=token, dashboard=args.dashboard)
+    text = os.environ.get("SKYHUSH_NODE_TOKENS")
+    try:
+        tokens = None if text is None else parse_node_tokens(text)
+    except ValueError as error:
+        raise SystemExit(f"SKYHUSH_NODE_TOKENS {error}") from error
+    app = create_app(ModelCard.load(args.model), node_tokens=tokens, dashboard=args.dashboard)
     uvicorn.run(app, host=args.host, port=args.port, timeout_graceful_shutdown=2)
 
 

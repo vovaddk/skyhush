@@ -104,7 +104,10 @@ describe("App", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Drone heard");
     expect(screen.getByText(/Synthetic audio/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge" }));
-    expect(request).toHaveBeenCalledWith("/api/alerts/A0001/ack", { method: "POST" });
+    expect(request).toHaveBeenCalledWith("/api/alerts/A0001/ack", {
+      method: "POST",
+      headers: { "X-Requested-With": "skyhush" },
+    });
   });
 
   it("notices a stream that goes silent without an error", () => {
