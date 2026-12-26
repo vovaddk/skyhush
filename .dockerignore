@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src
+!models
+!web
+web/node_modules
+web/dist
+**/__pycache__

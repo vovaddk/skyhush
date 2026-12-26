@@ -1,0 +1,111 @@
+[project]
+name = "skyhush"
+version = "0.1.0"
+description = "Passive acoustic early warning: hears a small drone through a microphone and raises an alert."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+keywords = ["acoustics", "drone-detection", "pytorch", "onnx", "early-warning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Typing :: Typed",
+]
+# What a listening node and the alert service need. No PyTorch here on purpose.
+dependencies = [
+    "fastapi>=0.168.4",
+    "httpx>=0.29.0",
+    "numpy>=2.5",
+    "onnxruntime>=1.32.0",
+    "pydantic>=2.14",
+    "scipy>=1.18",
+    "soundfile>=0.14.0",
+    "uvicorn>=0.58.0",
+]
+
+# Training stack. Pick exactly one: `--extra cpu` or `--extra cuda`.
+[project.optional-dependencies]
+cpu = [
+    "matplotlib>=3.11",
+    "onnx>=1.24",
+    "onnxscript>=0.7.2",
+    "scikit-learn>=1.10",
+    "torch>=2.16.0",
+]
+cuda = [
+    "matplotlib>=3.11",
+    "onnx>=1.24",
+    "onnxscript>=0.7.2",
+    "scikit-learn>=1.10",
+    "torch>=2.16.0",
+]
+
+[project.scripts]
+skyhush = "skyhush.cli:main"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu132", extra = "cuda" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PL", "PT", "C4", "PERF", "NPY"]
+ignore = [
+    "PLR0913",
+    "PLR0917",
+    "PLR2004", # thresholds in signal code and tests read better in place
+    "PLR0911",
+    "PLR0912",
+    "PLR0915",
+    "PLC0415", # lazy imports keep the node and the service free of PyTorch
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PT018"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+reportPrivateUsage = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

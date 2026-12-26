@@ -1,0 +1,12 @@
+{
+  "name": "skyhush-cnn-synthetic-seed0",
+  "trained_on": "synthetic audio only",
+  "synthetic": true,
+  "gate": {
+    "enter": 1.665810186951603,
+    "exit": 0.6658101869516031,
+    "need": 3,
+    "of": 4,
+    "release": 6
+  }
+}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+
+# Audio and training output never go into git: datasets keep their own licenses
+/data/
+/runs/
+*.wav
+*.flac
+*.pt
+
+# Node
+node_modules/
+web/dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local tool caches (may contain local paths)
+.impeccable/

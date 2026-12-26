@@ -1,0 +1,934 @@
+{
+ "itu-aris": {
+  "title": "ITU ARIS Lab. Acoustic Drone Dataset",
+  "role": "drones at ranges up to about 2 km, and outdoor background",
+  "license": "CC-BY-4.0",
+  "homepage": "https://zenodo.org/records/22682339",
+  "files": [
+   {
+    "path": "itu-aris-lab-acoustic-drone-dataset-v1.0.0.zip",
+    "url": "https://zenodo.org/api/records/22682339/files/itu-aris-lab-acoustic-drone-dataset-v1.0.0.zip/content",
+    "size": 169094149,
+    "checksum": "md5:64aed06e8dac417d0c3c7db0e3ac340b"
+   }
+  ]
+ },
+ "mavd-traffic": {
+  "title": "MAVD-traffic dataset (audio only)",
+  "role": "long drone-free street recordings, for false alarms per hour",
+  "license": "CC-BY-4.0",
+  "homepage": "https://zenodo.org/records/4741232",
+  "files": [
+   {
+    "path": "audio_train.zip",
+    "url": "https://zenodo.org/api/records/4741232/files/audio_train.zip/content",
+    "size": 525513188,
+    "checksum": "md5:c7a897623364f80c8ff3775d8dd601a2"
+   },
+   {
+    "path": "audio_validate.zip",
+    "url": "https://zenodo.org/api/records/4741232/files/audio_validate.zip/content",
+    "size": 152341476,
+    "checksum": "md5:d220cef03f99b2d108d708421240f86d"
+   },
+   {
+    "path": "audio_test.zip",
+    "url": "https://zenodo.org/api/records/4741232/files/audio_test.zip/content",
+    "size": 402161331,
+    "checksum": "md5:824b035fa76dc83919e312105db4214f"
+   }
+  ]
+ },
+ "dronenoise": {
+  "title": "DroneNoise Database, University of Salford (3 of 9 microphones)",
+  "role": "overflights of four drone types",
+  "license": "CC-BY-4.0",
+  "homepage": "https://salford.figshare.com/articles/dataset/DroneNoise_Database/22133411",
+  "files": [
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804634",
+    "size": 4000080,
+    "checksum": "md5:e86f4084d16597d5e4467a4fd4a4797c"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev2_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804637",
+    "size": 4000080,
+    "checksum": "md5:414eca8b2e31992402e05de298d7fe0c"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev3_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804640",
+    "size": 4000080,
+    "checksum": "md5:7f6f4cc68b7975a058ded285acf02906"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804643",
+    "size": 4000080,
+    "checksum": "md5:893c6e6f00b09db0810e7e416f3e8d4d"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev2_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804646",
+    "size": 4000080,
+    "checksum": "md5:86b87ab3f5b93fd9c22d8dca18303113"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev3_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804649",
+    "size": 4000080,
+    "checksum": "md5:55e3d53853353c3324f5fe60c238b6bc"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804652",
+    "size": 4000080,
+    "checksum": "md5:a2c87b03d735c56879f8d40e27192dbc"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev2_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804655",
+    "size": 4000080,
+    "checksum": "md5:cddb53bc03c992ecca520800ef39c697"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev3_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804658",
+    "size": 4000080,
+    "checksum": "md5:0bebc607834056dbb0d64624e967457c"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev4_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804661",
+    "size": 4000080,
+    "checksum": "md5:44289a63085836bea94878d226625bf1"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev5_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804664",
+    "size": 4000080,
+    "checksum": "md5:d97f565ef5a45d4e9585ff509145fe78"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804667",
+    "size": 6000080,
+    "checksum": "md5:c2a8964cb9bf8eabdac342c5284ccfa5"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev2_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804670",
+    "size": 6000080,
+    "checksum": "md5:2d24dae45264c3134e274e99d15e6b8e"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev3_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/41804673",
+    "size": 6000080,
+    "checksum": "md5:4ba10556da68e3cfe5042addf13a6ddf"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev3_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804811",
+    "size": 4000080,
+    "checksum": "md5:4f7512a25a17c7e2aea9a49746576c7b"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev4_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804814",
+    "size": 4000080,
+    "checksum": "md5:e17b9bdb0c0151b62fdda4f8e519b84e"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev5_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804817",
+    "size": 4000080,
+    "checksum": "md5:6b9829948ae4f878560ce30ca9f0e45f"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804820",
+    "size": 6000080,
+    "checksum": "md5:3aa0775a47d77aa1f721471f52eba421"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev2_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804823",
+    "size": 6000080,
+    "checksum": "md5:bdc01878d4271ce42858b34d2bd1c705"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev3_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804826",
+    "size": 6000080,
+    "checksum": "md5:f06af53faa5f6ef8726daba913fca7dc"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804832",
+    "size": 4000080,
+    "checksum": "md5:6f66936b12262c9070d4c47ae89b8aa4"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev2_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804835",
+    "size": 4000080,
+    "checksum": "md5:3e22ac58c54a2289f00ac4071d53f326"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev3_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804838",
+    "size": 4000080,
+    "checksum": "md5:a41f81afaece8cc3fb5b01b6b01bf718"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804841",
+    "size": 4000080,
+    "checksum": "md5:9c5d2de2e50c5933ebd29fa1c2b7fdc4"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev2_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804844",
+    "size": 4000080,
+    "checksum": "md5:b9aa1532a3b87eb7f629153abc1f570a"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev3_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804847",
+    "size": 4000080,
+    "checksum": "md5:8ede18785d9c1ebaef6fbacec167a665"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804850",
+    "size": 4000080,
+    "checksum": "md5:a13c86d106e8c17696e2c2112932abbb"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev2_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/41804853",
+    "size": 4000080,
+    "checksum": "md5:49fb751dc2162e23451c1b38af975ef6"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805006",
+    "size": 4000080,
+    "checksum": "md5:1b39ff9a318912fba272cb54af5485fc"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev2_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805009",
+    "size": 4000080,
+    "checksum": "md5:53fcab42d747caa29da60a389ba1a646"
+   },
+   {
+    "path": "Ed_3p_10_F15_N_W_dw_ev3_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805012",
+    "size": 4000080,
+    "checksum": "md5:22e028927892bb281139743a63363403"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805015",
+    "size": 4000080,
+    "checksum": "md5:52bd784ba66ed60ab016bc2d86d077ee"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev2_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805018",
+    "size": 4000080,
+    "checksum": "md5:760a9bdaa0a0657b08f3c39aa793ab91"
+   },
+   {
+    "path": "Ed_Fp_10_F15_N_W_dw_ev3_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805021",
+    "size": 4000080,
+    "checksum": "md5:110811b533fee94500b409f3724f1bc0"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805024",
+    "size": 4000080,
+    "checksum": "md5:91c06cb10514bd1841c648d533a88b7e"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev2_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805027",
+    "size": 4000080,
+    "checksum": "md5:4ff5c07cb63e838191e2db2cacf4bf9c"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev3_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805030",
+    "size": 4000080,
+    "checksum": "md5:2ff9f22acc58b67383fbf55c6ad575c4"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev4_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805033",
+    "size": 4000080,
+    "checksum": "md5:272f5c9b27e079ff754dc5e5d8c1808c"
+   },
+   {
+    "path": "Ed_M3_10_F15_N_E_dw_ev5_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805036",
+    "size": 4000080,
+    "checksum": "md5:a9cc6685487af89add90846c2828c7a2"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805039",
+    "size": 6000080,
+    "checksum": "md5:d0e6cf6cde70855ffdfb83b79f67c414"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev2_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805042",
+    "size": 6000080,
+    "checksum": "md5:98a403a8a0568a94c8fef97610c0b59e"
+   },
+   {
+    "path": "Ed_Yn_10_F15_Y_W_dw_ev3_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/41805045",
+    "size": 6000080,
+    "checksum": "md5:6794845baf6bdf3fa49f436a98ac95ea"
+   },
+   {
+    "path": "Ed_3p_10_H00_N_C_nw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/46212081",
+    "size": 4000080,
+    "checksum": "md5:d4daa88ba9ca6dcf544130b0a1e887de"
+   },
+   {
+    "path": "Ed_3p_10_H00_N_C_nw_ev2_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/46212084",
+    "size": 4000080,
+    "checksum": "md5:af36e6d14fcf6e12a0962adea0ca097c"
+   },
+   {
+    "path": "Ed_3p_10_H00_N_C_nw_ev3_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/46212087",
+    "size": 4000080,
+    "checksum": "md5:851d1f509abd0089e2a004f8469511c8"
+   },
+   {
+    "path": "Ed_M3_10_H00_N_C_nw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/46212096",
+    "size": 4000080,
+    "checksum": "md5:f394aaea131482c9cb6ec8d1d7d48bf3"
+   },
+   {
+    "path": "Ed_M3_10_H00_N_C_nw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/46212108",
+    "size": 4000080,
+    "checksum": "md5:01489c7ab2caf1997d2f5fb79c68648a"
+   },
+   {
+    "path": "Ed_M3_10_H00_N_C_nw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/46212120",
+    "size": 4000080,
+    "checksum": "md5:87b97e5bc7fe1236b7dadd4af5ba9880"
+   },
+   {
+    "path": "Ed_M3_10_H00_Y_C_nw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/46212123",
+    "size": 4000080,
+    "checksum": "md5:99319b1ce9f92626a74f2694e10170c0"
+   },
+   {
+    "path": "Ed_M3_10_H00_Y_C_nw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/46212135",
+    "size": 4000080,
+    "checksum": "md5:c1a64fc03f33dc77a09989f36f3181bc"
+   },
+   {
+    "path": "Ed_M3_10_H00_Y_C_nw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/46212147",
+    "size": 4000080,
+    "checksum": "md5:f7e926273cc873ec9f70b0b0c39d4cd5"
+   },
+   {
+    "path": "Ed_Yn_10_H00_Y_C_nw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/46212156",
+    "size": 4000080,
+    "checksum": "md5:89b5eb7ee3000e81dfdf8a8936ded15e"
+   },
+   {
+    "path": "Ed_Yn_10_H00_Y_C_nw_ev1_M5.wav",
+    "url": "https://ndownloader.figshare.com/files/46212168",
+    "size": 4000080,
+    "checksum": "md5:f2249d1472647a6d4916e6d7660a04b2"
+   },
+   {
+    "path": "Ed_Yn_10_H00_Y_C_nw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/46212180",
+    "size": 4000080,
+    "checksum": "md5:bb9cd0ba1002be60e0cd66f9628eb8bf"
+   },
+   {
+    "path": "Ed_3p_10_H00_N_C_nw_ev1_M1.wav",
+    "url": "https://ndownloader.figshare.com/files/46212183",
+    "size": 4000080,
+    "checksum": "md5:d19739c7b7ce2c6cd3fc1f3fa927e1fa"
+   },
+   {
+    "path": "Ed_3p_10_H00_N_C_nw_ev1_M9.wav",
+    "url": "https://ndownloader.figshare.com/files/46212207",
+    "size": 4000080,
+    "checksum": "md5:3a9997ee41e751f2f52ac8c9fda7fe82"
+   }
+  ]
+ },
+ "svanstrom": {
+  "title": "Drone-detection-dataset, Svanström et al. (audio only)",
+  "role": "external test only: drones, helicopters, background",
+  "license": "CC0-1.0",
+  "homepage": "https://github.com/DroneDetectionThesis/Drone-detection-dataset",
+  "files": [
+   {
+    "path": "BACKGROUND_001.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_001.wav",
+    "size": 1764052,
+    "checksum": "git-blob:1de4c2a6e1c32a6ca0bba075778313bae73e8c5b"
+   },
+   {
+    "path": "BACKGROUND_002.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_002.wav",
+    "size": 1764048,
+    "checksum": "git-blob:5df449277527f07c0ed812e0aa99ef1a9568c248"
+   },
+   {
+    "path": "BACKGROUND_003.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_003.wav",
+    "size": 1764052,
+    "checksum": "git-blob:f52adfb6415f596dc87af594e3cd55c9d8dc89a3"
+   },
+   {
+    "path": "BACKGROUND_004.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_004.wav",
+    "size": 1764048,
+    "checksum": "git-blob:5fe7429e35fb14fd1db32a22861aa2abd3f6f3cd"
+   },
+   {
+    "path": "BACKGROUND_005.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_005.wav",
+    "size": 1764048,
+    "checksum": "git-blob:05793cc75ed1584b4e21da39382ed09e12f863a8"
+   },
+   {
+    "path": "BACKGROUND_006.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_006.wav",
+    "size": 1764052,
+    "checksum": "git-blob:c6b01d2ee2dce82669f47954d123d9ffcc2a2919"
+   },
+   {
+    "path": "BACKGROUND_007.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_007.wav",
+    "size": 1764048,
+    "checksum": "git-blob:8ba07786adaf86462ca9905c940841b16ea82c12"
+   },
+   {
+    "path": "BACKGROUND_008.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_008.wav",
+    "size": 1764048,
+    "checksum": "git-blob:89995f5080110a994e2a611b4f52d71b679f42de"
+   },
+   {
+    "path": "BACKGROUND_009.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_009.wav",
+    "size": 1764048,
+    "checksum": "git-blob:767ea741fe5602eaa225297ea0524adca166c646"
+   },
+   {
+    "path": "BACKGROUND_010.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_010.wav",
+    "size": 1764048,
+    "checksum": "git-blob:1863bd248ed56e21b7c1d0578acbc3309ef82ddc"
+   },
+   {
+    "path": "BACKGROUND_011.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_011.wav",
+    "size": 1764052,
+    "checksum": "git-blob:8b00f2f6867c675874aa9ddad6bb72dc682523e5"
+   },
+   {
+    "path": "BACKGROUND_012.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_012.wav",
+    "size": 1764048,
+    "checksum": "git-blob:c9706b74218c24d2fc9b5174d755ad5c2cb8b11a"
+   },
+   {
+    "path": "BACKGROUND_013.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_013.wav",
+    "size": 1764048,
+    "checksum": "git-blob:7c8378d828325a4718d8ddcbce528c0e1724d840"
+   },
+   {
+    "path": "BACKGROUND_014.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_014.wav",
+    "size": 1764048,
+    "checksum": "git-blob:0bd501210575bcc6bb06e8fd57e797dfd2cb6091"
+   },
+   {
+    "path": "BACKGROUND_015.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_015.wav",
+    "size": 1764052,
+    "checksum": "git-blob:a7033c8f329d11b0a825f194b548f91d069efe6f"
+   },
+   {
+    "path": "BACKGROUND_016.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_016.wav",
+    "size": 1764048,
+    "checksum": "git-blob:9c4baec04e298b61fae741821e51f48819c3efc0"
+   },
+   {
+    "path": "BACKGROUND_017.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_017.wav",
+    "size": 1764048,
+    "checksum": "git-blob:a83fb39dd9d1665649a7fc8b61656fd70684fa13"
+   },
+   {
+    "path": "BACKGROUND_018.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_018.wav",
+    "size": 1764052,
+    "checksum": "git-blob:9907cfc6f131b707070b160401b821d648f7647d"
+   },
+   {
+    "path": "BACKGROUND_019.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_019.wav",
+    "size": 1764048,
+    "checksum": "git-blob:1863bd248ed56e21b7c1d0578acbc3309ef82ddc"
+   },
+   {
+    "path": "BACKGROUND_020.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_020.wav",
+    "size": 1764052,
+    "checksum": "git-blob:6d612c024004a55421eb23f25d6fbff9a32d9a20"
+   },
+   {
+    "path": "BACKGROUND_021.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_021.wav",
+    "size": 1764052,
+    "checksum": "git-blob:a2c8247fed025464a9bfd23e11b9ef3e3f538ac5"
+   },
+   {
+    "path": "BACKGROUND_022.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_022.wav",
+    "size": 1764052,
+    "checksum": "git-blob:4b782072a1decf5721bd2834654f3b3cb47cf895"
+   },
+   {
+    "path": "BACKGROUND_023.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_023.wav",
+    "size": 1764048,
+    "checksum": "git-blob:57cfec09612875d10efa08233ab3a08d2b45a0d6"
+   },
+   {
+    "path": "BACKGROUND_024.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_024.wav",
+    "size": 1764048,
+    "checksum": "git-blob:59bf35d6305cc85aea753ff417de4729828d9ce6"
+   },
+   {
+    "path": "BACKGROUND_025.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_025.wav",
+    "size": 1764048,
+    "checksum": "git-blob:508fc064ae8e7ed36e698ef7367ea0e4d5acf67f"
+   },
+   {
+    "path": "BACKGROUND_026.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_026.wav",
+    "size": 1764052,
+    "checksum": "git-blob:8e8176510fb5349ae174aa879f0855513f1e3d40"
+   },
+   {
+    "path": "BACKGROUND_027.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_027.wav",
+    "size": 1764048,
+    "checksum": "git-blob:08474b55f8f9eba50435c225efdb56dcef1f86c1"
+   },
+   {
+    "path": "BACKGROUND_028.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_028.wav",
+    "size": 1764048,
+    "checksum": "git-blob:4ff9f10b20fce799082245d85431fd0d5d2caadf"
+   },
+   {
+    "path": "BACKGROUND_029.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_029.wav",
+    "size": 1764052,
+    "checksum": "git-blob:6d21e1d177e1cd5ce01f3ca5787e912ce836c8fe"
+   },
+   {
+    "path": "BACKGROUND_030.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/BACKGROUND_030.wav",
+    "size": 1764052,
+    "checksum": "git-blob:60e52d909ad6f42a078ed624c4e0ce127ff05792"
+   },
+   {
+    "path": "DRONE_001.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_001.wav",
+    "size": 1764048,
+    "checksum": "git-blob:cc3a3ba4cad1e554b7f5fe3fccf69d669854cc49"
+   },
+   {
+    "path": "DRONE_002.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_002.wav",
+    "size": 1764052,
+    "checksum": "git-blob:22455a89b74d7669bb33d16732d79d5e1d910fdc"
+   },
+   {
+    "path": "DRONE_003.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_003.wav",
+    "size": 1764048,
+    "checksum": "git-blob:f27659bf02ee8774b7b196e0d0e1f8a1b252e104"
+   },
+   {
+    "path": "DRONE_004.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_004.wav",
+    "size": 1764048,
+    "checksum": "git-blob:b2eb7459eb26f6cda5b2dae373a5ecab1d998fbc"
+   },
+   {
+    "path": "DRONE_005.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_005.wav",
+    "size": 1764048,
+    "checksum": "git-blob:b4f6a4143b0b58a398272f59d7f0b9cf601fe5cb"
+   },
+   {
+    "path": "DRONE_006.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_006.wav",
+    "size": 1764048,
+    "checksum": "git-blob:7a721768f87bc634889a4e930d00850f610faddd"
+   },
+   {
+    "path": "DRONE_007.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_007.wav",
+    "size": 1764048,
+    "checksum": "git-blob:b5aa0d6010e40b176d77bf81738e860c206c44c4"
+   },
+   {
+    "path": "DRONE_008.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_008.wav",
+    "size": 1764048,
+    "checksum": "git-blob:772dc917dc7a189912d025048c64e1e6aeff1952"
+   },
+   {
+    "path": "DRONE_009.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_009.wav",
+    "size": 1764048,
+    "checksum": "git-blob:0de0242588233c65d58b6a5f29d606a9284b2235"
+   },
+   {
+    "path": "DRONE_010.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_010.wav",
+    "size": 1764048,
+    "checksum": "git-blob:3dad2c1c3418b15f66b9febe561c405ab8a30b05"
+   },
+   {
+    "path": "DRONE_011.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_011.wav",
+    "size": 1764048,
+    "checksum": "git-blob:3b3495255c7f430c91d6c8155d47db51ff156e0b"
+   },
+   {
+    "path": "DRONE_012.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_012.wav",
+    "size": 1764048,
+    "checksum": "git-blob:8cfae4bf45ed7cd868f888fd6203510877d3b71d"
+   },
+   {
+    "path": "DRONE_013.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_013.wav",
+    "size": 1764052,
+    "checksum": "git-blob:5d2f5d247898d97c771f8ec6e3df2c4468fdedae"
+   },
+   {
+    "path": "DRONE_014.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_014.wav",
+    "size": 1764052,
+    "checksum": "git-blob:173735affec7009fd058e06db221379186e707a9"
+   },
+   {
+    "path": "DRONE_015.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_015.wav",
+    "size": 1764052,
+    "checksum": "git-blob:6d96ea56798891ff0b551cbf9a0a684c905be777"
+   },
+   {
+    "path": "DRONE_016.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_016.wav",
+    "size": 1764052,
+    "checksum": "git-blob:034cecee1d0bedb4a24b679009acf06bd2a44c91"
+   },
+   {
+    "path": "DRONE_017.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_017.wav",
+    "size": 1764052,
+    "checksum": "git-blob:ad1e53233966ef1cde72974c5d42998840315763"
+   },
+   {
+    "path": "DRONE_018.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_018.wav",
+    "size": 1764052,
+    "checksum": "git-blob:76d319a44408f679bf8e707e78802f7ce5066573"
+   },
+   {
+    "path": "DRONE_019.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_019.wav",
+    "size": 1764052,
+    "checksum": "git-blob:52c0a94dc576879e8d4f94c4a71eae2aed6b340a"
+   },
+   {
+    "path": "DRONE_020.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_020.wav",
+    "size": 1764052,
+    "checksum": "git-blob:39f8fe4d2bad662d8fd228c4cf822076c4f2d0a4"
+   },
+   {
+    "path": "DRONE_021.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_021.wav",
+    "size": 1764052,
+    "checksum": "git-blob:e6e60a7710a6e961599a793e6aabe17b6a62264e"
+   },
+   {
+    "path": "DRONE_022.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_022.wav",
+    "size": 1764052,
+    "checksum": "git-blob:f44f979a4f808a45e9475707550670c6b2cc0f08"
+   },
+   {
+    "path": "DRONE_023.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_023.wav",
+    "size": 1764052,
+    "checksum": "git-blob:2dc43ea40e9d1136485cace69476a45d2e8fc454"
+   },
+   {
+    "path": "DRONE_024.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_024.wav",
+    "size": 1764052,
+    "checksum": "git-blob:36b80a86b6c95fd30c7df9fa486f4eec3e1cc6e7"
+   },
+   {
+    "path": "DRONE_025.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_025.wav",
+    "size": 1764052,
+    "checksum": "git-blob:a6b4cae9b8754964a8251e7a5d52993536823a1b"
+   },
+   {
+    "path": "DRONE_026.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_026.wav",
+    "size": 1764052,
+    "checksum": "git-blob:b534c271edc449fe00b19e806efca46ede3ca8ed"
+   },
+   {
+    "path": "DRONE_027.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_027.wav",
+    "size": 1764052,
+    "checksum": "git-blob:b0997ccb9e4eab361469378fb44992b5b63eebfe"
+   },
+   {
+    "path": "DRONE_028.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_028.wav",
+    "size": 1764052,
+    "checksum": "git-blob:3b19b5dea7c9f22ed95a7ac9c553f95a2e68a37b"
+   },
+   {
+    "path": "DRONE_029.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_029.wav",
+    "size": 1764048,
+    "checksum": "git-blob:c789eaf7f5ce56a0dc8f489e03215922d12a67d6"
+   },
+   {
+    "path": "DRONE_030.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/DRONE_030.wav",
+    "size": 1764052,
+    "checksum": "git-blob:d9411de60ebbfa5a18b37e113b4752fef54e3449"
+   },
+   {
+    "path": "HELICOPTER_001.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_001.wav",
+    "size": 1764048,
+    "checksum": "git-blob:353650a8c003d6eef8a419cd8954b1f3f8a0284e"
+   },
+   {
+    "path": "HELICOPTER_002.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_002.wav",
+    "size": 1764048,
+    "checksum": "git-blob:a93350722d9d28cb4abe7918a74dc9741767bc2f"
+   },
+   {
+    "path": "HELICOPTER_003.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_003.wav",
+    "size": 1764048,
+    "checksum": "git-blob:fe8d8b50c654df4e8b12ef1ecb069696b1419cc7"
+   },
+   {
+    "path": "HELICOPTER_004.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_004.wav",
+    "size": 1764048,
+    "checksum": "git-blob:05ad666777f7cde3ceaebfc0f282c2a5c7efbd8e"
+   },
+   {
+    "path": "HELICOPTER_005.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_005.wav",
+    "size": 1764048,
+    "checksum": "git-blob:6e412bec1760aa6758305f489cada108d7f1a3fd"
+   },
+   {
+    "path": "HELICOPTER_006.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_006.wav",
+    "size": 1764048,
+    "checksum": "git-blob:b89847093d62f3df98313dfd4ac0a4bb57bb94de"
+   },
+   {
+    "path": "HELICOPTER_007.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_007.wav",
+    "size": 1764048,
+    "checksum": "git-blob:ef7e437137a304e31b0a8d97bd5b4d0c38956ceb"
+   },
+   {
+    "path": "HELICOPTER_008.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_008.wav",
+    "size": 1764048,
+    "checksum": "git-blob:2eccbf95da1afd1ebfa67ab0e487c2de13ec5c63"
+   },
+   {
+    "path": "HELICOPTER_009.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_009.wav",
+    "size": 1764048,
+    "checksum": "git-blob:8a5980759f567af5439b0629a5a946b1e9ec2111"
+   },
+   {
+    "path": "HELICOPTER_010.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_010.wav",
+    "size": 1764048,
+    "checksum": "git-blob:7e0b43a88a53c213883a1a4a41884fc27b622d61"
+   },
+   {
+    "path": "HELICOPTER_011.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_011.wav",
+    "size": 1764048,
+    "checksum": "git-blob:a0cafc41d4c4229e7065a95d8d4e8900295b319d"
+   },
+   {
+    "path": "HELICOPTER_012.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_012.wav",
+    "size": 1764048,
+    "checksum": "git-blob:0da982bdaaebedb3e498b99e4ce0adcfd9e93b5b"
+   },
+   {
+    "path": "HELICOPTER_013.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_013.wav",
+    "size": 1764052,
+    "checksum": "git-blob:69e73f7ffbcfc06782da4c987832fd1169d49e65"
+   },
+   {
+    "path": "HELICOPTER_014.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_014.wav",
+    "size": 1764052,
+    "checksum": "git-blob:3471740861e503e3fe5bf18b8822a9e9f579395e"
+   },
+   {
+    "path": "HELICOPTER_015.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_015.wav",
+    "size": 1764052,
+    "checksum": "git-blob:81ac838454590f943e36153ff2fa1d881d476efa"
+   },
+   {
+    "path": "HELICOPTER_016.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_016.wav",
+    "size": 1764052,
+    "checksum": "git-blob:b271d7ad1e160dfaf8828fa046dd3517ab725a87"
+   },
+   {
+    "path": "HELICOPTER_017.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_017.wav",
+    "size": 1764052,
+    "checksum": "git-blob:58c3fe18de5c3d1a917378ade3ce5fac35cd36c9"
+   },
+   {
+    "path": "HELICOPTER_018.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_018.wav",
+    "size": 1764052,
+    "checksum": "git-blob:9da76efaf768c3c05df29869be6e6fe6a706d3a7"
+   },
+   {
+    "path": "HELICOPTER_019.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_019.wav",
+    "size": 1764052,
+    "checksum": "git-blob:dddb37ff209714ae96bdc703ead6ab4c55a81300"
+   },
+   {
+    "path": "HELICOPTER_020.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_020.wav",
+    "size": 1764052,
+    "checksum": "git-blob:31f817df5bd8ce6b8b7d7d592aec8ce21e5f54e3"
+   },
+   {
+    "path": "HELICOPTER_021.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_021.wav",
+    "size": 1764052,
+    "checksum": "git-blob:b4b0db64ad1638b3189fe5f1bb0ed5100c01a909"
+   },
+   {
+    "path": "HELICOPTER_022.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_022.wav",
+    "size": 1764052,
+    "checksum": "git-blob:9aca4f7fa711efd465728e3eb9a8df3634b93388"
+   },
+   {
+    "path": "HELICOPTER_023.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_023.wav",
+    "size": 1764052,
+    "checksum": "git-blob:b420a2e7f23635bc16ea28fa3f4afcfef3e59123"
+   },
+   {
+    "path": "HELICOPTER_024.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_024.wav",
+    "size": 1764052,
+    "checksum": "git-blob:7fc79ea6cf21d27d85e9d95c6fde9ec310bbd33f"
+   },
+   {
+    "path": "HELICOPTER_025.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_025.wav",
+    "size": 1764052,
+    "checksum": "git-blob:ca29fece31b081b78701f30dbc6a603d4e62da2d"
+   },
+   {
+    "path": "HELICOPTER_026.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_026.wav",
+    "size": 1764052,
+    "checksum": "git-blob:d3be76a676d217bd38856c627178606db1104eb9"
+   },
+   {
+    "path": "HELICOPTER_027.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_027.wav",
+    "size": 1764052,
+    "checksum": "git-blob:9deba8f0c726d236573e529f42fa1eb46ff6b101"
+   },
+   {
+    "path": "HELICOPTER_028.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_028.wav",
+    "size": 1764052,
+    "checksum": "git-blob:13f026928f2396f9e65e063a9061960a85adebd9"
+   },
+   {
+    "path": "HELICOPTER_029.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_029.wav",
+    "size": 1764052,
+    "checksum": "git-blob:4c3772423c082e50080c256cd5ad1506c1b2e13d"
+   },
+   {
+    "path": "HELICOPTER_030.wav",
+    "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Audio/HELICOPTER_030.wav",
+    "size": 1764052,
+    "checksum": "git-blob:404836e45906fc370c522937992d72eddcc7e31d"
+   }
+  ]
+ }
+}

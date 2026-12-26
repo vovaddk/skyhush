@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and type-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked --extra cpu
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync pyright
+
+  test:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked --extra cpu
+      - run: uv run --no-sync pytest --durations=10
+
+  pipeline:
+    name: Whole pipeline on a small synthetic set
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked --extra cpu
+      - run: uv run --no-sync skyhush synth --drones 16 --others 8 --seconds 10
+      - run: uv run --no-sync skyhush train --steps 120 --val-windows 400 --baseline-windows 1000 --threads 2
+      # The numbers from this run show that the commands work. They are not results.
+      - run: uv run --no-sync skyhush evaluate
+      - run: uv run --no-sync skyhush bench --model runs/synthetic/model.onnx --rounds 200
+
+  dashboard:
+    name: Dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  container:
+    name: Demo container raises an alert
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait --wait-timeout 300
+      - name: Wait for the simulated drone to be reported
+        run: |
+          for _ in $(seq 60); do
+            if curl -sf localhost:8090/api/state | grep -q '"confirmed":true'; then
+              echo "alert raised"; exit 0
+            fi
+            sleep 3
+          done
+          docker compose logs; exit 1
+      - run: curl -sf localhost:8090/ | grep -q '<title>skyhush</title>'
+      - run: docker compose down
+        if: always()

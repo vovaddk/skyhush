@@ -1,0 +1,7 @@
+name: skyhush
+services:
+  demo:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${SKYHUSH_PORT:-8090}:8090"

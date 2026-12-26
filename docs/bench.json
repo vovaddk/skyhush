@@ -1,0 +1,10 @@
+{
+  "rounds": 1000,
+  "threads": 1,
+  "p50_ms": 2.563,
+  "p95_ms": 5.191,
+  "p99_ms": 6.224,
+  "share_of_real_time": 0.01038,
+  "model_kb": 4479.6,
+  "machine": "Windows AMD64, Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+}
