@@ -22,7 +22,6 @@ from skyhush.models import DeployedModel, DroneCNN, summary_features
 from skyhush.store import AudioStore, MixConfig, WindowSampler
 
 Scorer = Callable[[FloatArray], FloatArray]
-SHORT_CLIP_WINDOWS = 20
 
 
 @dataclass(frozen=True)
@@ -62,14 +61,14 @@ def score_recordings(scorer: Scorer, store: AudioStore) -> list[np.ndarray]:
 def negative_streams(store: AudioStore, scores: list[np.ndarray]) -> dict[str, list[np.ndarray]]:
     """Scores of every drone-free recording, by category, in recording order.
 
-    Clips shorter than about ten seconds are joined into one stream per category. On their own
-    they would end before the gate can open and would quietly lower the false-alarm rate.
+    Clips with fewer windows than the gate needs are joined into one stream per category. On their
+    own they would end before the gate can open and would quietly lower the false-alarm rate.
     """
     streams: dict[str, list[np.ndarray]] = {}
     short: dict[str, list[np.ndarray]] = {}
     for i in store.indices(0):
         logits = scores[i]
-        bucket = streams if len(logits) >= SHORT_CLIP_WINDOWS else short
+        bucket = streams if len(logits) >= GateConfig.need else short
         bucket.setdefault(store.rows[i].category, []).append(logits)
     for category, parts in short.items():
         streams.setdefault(category, []).append(np.concatenate(parts))

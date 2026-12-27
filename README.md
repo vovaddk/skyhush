@@ -4,9 +4,10 @@
 
 **Passive acoustic early warning: listens through a microphone for a small drone and raises an alert.**
 
-> **Everything here was trained and tested on synthetic audio only.** The sounds come from a
-> seeded generator in this repository. The scores below show that the pipeline works. They say
-> nothing about how well it would hear a real drone. No real recording has been used yet.
+> **The model in this repository was trained on synthetic audio only**, and the demo plays synthetic
+> audio. Separate models were trained and tested on real recordings from four open datasets. On a
+> dataset they had never heard they raised an alarm for only 13 to 15 of 30 drone clips. This is
+> not a detector to rely on. The two kinds of result have their own sections below.
 
 skyhush covers the whole path from sound to alert: a data pipeline that refuses leaking splits,
 a small PyTorch CNN and a simple baseline, an evaluation written for an alarm and not for a
@@ -75,7 +76,57 @@ How to read this:
   laptop busy it was 2.1 to 2.6 ms and 4 to 10 ms ([one of those runs](docs/bench.json)). A new
   window comes every 500 ms. It was not measured on a Raspberry Pi or similar board.
 
+## Results on real recordings
+
+These models learned from the ITU ARIS, DroneNoise and MAVD recordings (62 of drones, 36 minutes
+in total, and 94 minutes without a drone). The hardest and most telling test is Svanström et al.: other
+people, places and microphones, never used for training or for choosing anything. It has 30 drone
+clips and 59 clips of helicopters and background, ten seconds each. Ranges are over three training
+seeds.
+
+| On Svanström et al. | Average precision | ROC AUC | Drone clips that raise an alarm | Other clips that raise an alarm |
+| --- | --- | --- | --- | --- |
+| CNN, real recordings | 0.78 to 0.83 | 0.85 to 0.88 | 13 to 15 of 30 | 1 to 4 of 59 |
+| CNN, synthetic only | 0.74 to 0.80 | 0.81 to 0.86 | 10 to 16 of 30 | 0 to 2 of 59 |
+| Baseline, real recordings | **0.84 to 0.85** | **0.91 to 0.92** | 15 to 16 of 30 | 1 to 3 of 59 |
+| Baseline, synthetic only | 0.30 | 0.44 to 0.46 | 0 of 30 | 1 of 59 |
+
+- **For the CNN, no clear advantage of real recordings over synthetic ones was found here.** The
+  ranges overlap, and 30 clips are too few to rule out a difference of a useful size.
+- **The baseline gained a lot from real recordings and ranks windows best on this set.** With this
+  little training data the simple model is the better choice.
+- **All alarm counts in this table use thresholds picked on real validation audio**, also for the
+  models trained on synthetic sound. With the threshold it was trained with, the synthetic CNN
+  detects 16 to 22 of the 30 clips but gives 13 to 20 false alarms per hour on the test streets
+  below. Synthetic audio alone did not give a usable threshold.
+- The comparison is not perfectly even: 1,000 training steps on real recordings, 600 on synthetic.
+
+![The same four plots for the external recordings, seed 0](docs/metrics-external.png)
+
+The test split of the training datasets, for the CNN trained on real recordings:
+
+| | Three seeds |
+| --- | --- |
+| ITU ARIS, later part of the same session: drone intervals detected | 4 of 4 each time |
+| DroneNoise, a drone type not in training: flights detected | 1 of 4 each time |
+| MAVD, streets not in training: false alarms | 0 in 1.38 hours each time (95%: at most 2.7 per hour) |
+| All eight drone recordings with real noise at 0 dB | 3 of 8 each time |
+
+- **ITU ARIS proves little.** It is one session at one site, so the model may know the day as well as
+  the drone. Its window ROC AUC of 0.999 to 1.000 should be read that way.
+- **The unseen drone type is the warning sign.** The CNN missed all three fly-pasts and heard only the
+  hovering drone. The CNN trained on synthetic audio heard all four.
+- Four recordings per dataset are examples, not rates.
+
+An independent review of the evaluation found two mistakes that are fixed in these numbers. The
+noise test had been looping one-second clips, which made it too easy, and alarms could carry over
+from one short clip into the next. It also found that some Svanström clips overlap, so they are fewer
+than 30 independent recordings, and one file that is there twice, which is now left out.
+No model was trained again after the external results had been seen.
+
 ## Reproduce the numbers
+
+Synthetic audio:
 
 ```bash
 uv sync --extra cpu
@@ -89,6 +140,21 @@ uv run --no-sync skyhush bench
 recordings (about 540 MB) to `data/`. The full table is written to `runs/synthetic/report-test.md`.
 For the other seeds: `uv run --no-sync skyhush train --seed 1 --out runs/seed1`, then
 `uv run --no-sync skyhush evaluate --run runs/seed1`.
+
+Real recordings (downloads 1.65 GB, needs about 3.5 GB of disk; one training run took five to seven
+minutes on a busy laptop):
+
+```bash
+uv run --no-sync skyhush fetch --yes
+uv run --no-sync skyhush prepare
+uv run --no-sync skyhush train --manifest data/field/manifest.jsonl --steps 1000 --out runs/field-seed0
+uv run --no-sync skyhush evaluate --manifest data/field/manifest.jsonl --run runs/field-seed0 --split external
+uv run --no-sync skyhush evaluate --manifest data/field/manifest.jsonl --run runs/field-seed0 --split test
+```
+
+Add `--seed 1` and `--seed 2` for the other models. For the rows "synthetic only", copy `model.onnx`,
+`model.json` and `baseline.npz` from a synthetic run to a new folder and evaluate that folder in the
+same way. Evaluating the original folder would overwrite its results on synthetic audio.
 
 Seeds are fixed, but a different processor or PyTorch version can change the last digits, and with
 them a borderline alarm.
@@ -145,19 +211,30 @@ is not a number.
 
 ## Real recordings
 
-The next step is field audio. `uv run skyhush fetch` lists four open datasets with their size,
-source and license, and downloads nothing until you add `--yes`. Every file is checked against
-the checksum its publisher lists.
+`uv run skyhush fetch` lists four open datasets with their size, source and license, and downloads
+nothing until you add `--yes`. Every file is checked against the checksum its publisher lists. No
+recording and no model trained on them is in this repository.
 
-| Dataset | Role | License | Size |
+| Dataset | Content | License | Size |
 | --- | --- | --- | --- |
 | [ITU ARIS Lab](https://zenodo.org/records/22682339) | Drones up to about 2 km, background | CC BY 4.0 | 169 MB |
 | [DroneNoise, Salford](https://salford.figshare.com/articles/dataset/DroneNoise_Database/22133411) | Overflights of four drone types | CC BY 4.0 | 242 MB |
 | [MAVD-traffic](https://zenodo.org/records/4741232) | Long street recordings without drones | CC BY 4.0 | 1,080 MB |
 | [Svanström et al.](https://github.com/DroneDetectionThesis/Drone-detection-dataset) | External test only | CC0 | 159 MB |
 
-**The download and checksum code is tested against a stand-in server. The datasets themselves
-have not been downloaded, and the step that turns them into a manifest is not written.**
+[prepare.py](src/skyhush/data/prepare.py) fixes the split of every group:
+
+| | Training | Validation | Test |
+| --- | --- | --- | --- |
+| ITU ARIS | first 65% of the session | next 15% | last 20% |
+| DroneNoise | two drone types | a third | a fourth |
+| MAVD | one street, one session | same street, other sessions | three other places |
+| Svanström et al. | never | never | external test only |
+
+The README of ITU ARIS says that all its one-second pieces overlap by half. The drone pieces do, to
+the sample, so they are joined back into whole intervals. The background pieces do not touch each
+other. Joining them would have put a jump into every second of the drone-free class only, and a
+model could have learned the jump.
 
 Left out on purpose: [DroneAudioDataset](https://github.com/saraalemadi/DroneAudioDataset), whose
 license forbids defence, security and surveillance use, the DADS collection, which contains it,
@@ -170,17 +247,24 @@ pipeline on a small synthetic set, and the Docker image, which has to raise an a
 
 Checked by hand, on one Windows 11 laptop:
 
-- Lint, formatting, strict type checking and 86 Python tests, on Python 3.12 and 3.13. Six
+- Lint, formatting, strict type checking and 94 Python tests, on Python 3.12 and 3.13. Six
   dashboard tests, its lint and its build.
 - The commands under "Try it" and the commands of the lint, test, pipeline and dashboard CI jobs, in
   a clean copy without build output, data or installed packages. The demo ran there without PyTorch.
 - The demo in headless Chrome: one alert covering three stations, acknowledging it, repeats ignored,
   a station going offline, no console errors, no sideways scrolling at 390 px.
 - The exported model against PyTorch, and streaming scores against evaluation scores.
+- Download, checksums, preparation, training and evaluation with the real datasets. A search for
+  overlapping audio between training and test recordings found none. It covered the drone and
+  background recordings, but only 374 of the 1,000 ITU background pieces against the drone intervals.
+  The street sessions were told apart by file name only.
 
 Not checked:
 
-- **Any real recording, any real microphone and any real drone.**
+- **Live use: any real microphone, any real drone in the air.** Real sound came from files only.
+- The node, the service and the demo with a model trained on real recordings.
+- Birds, wind, generators, lawnmowers and motorcycles as real recordings. The only real drone-free
+  sounds are streets, one outdoor site, helicopters and mixed background.
 - Training on a graphics card (`--extra cuda`).
 - Runs longer than two minutes, and more than six stations.
 

@@ -25,10 +25,14 @@ def _frame(ax: Axes, title: str, x: str, y: str) -> None:
         side.set_visible(False)
 
 
+def _real(metrics: dict[str, Any]) -> str:
+    return f"real recordings ({', '.join(metrics['evaluated_on'])})"
+
+
 def figure(metrics: dict[str, Any], out: Path) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(10, 7.6), facecolor="white")
     (pr, snr), (cal, hard) = axes
-    kind = "SYNTHETIC audio" if metrics["synthetic"] else ", ".join(metrics["evaluated_on"])
+    kind = "SYNTHETIC audio" if metrics["synthetic"] else _real(metrics)
     target = metrics["models"]["cnn"]["operating_points"][0]["target_per_hour"]
 
     _frame(pr, "Precision and recall, single windows", "Recall", "Precision")
@@ -91,11 +95,12 @@ def _span(low: float, high: float, digits: int = 2) -> str:
 
 
 def markdown(metrics: dict[str, Any]) -> str:
-    kind = "synthetic audio" if metrics["synthetic"] else ", ".join(metrics["evaluated_on"])
+    kind = "synthetic audio" if metrics["synthetic"] else _real(metrics)
     point = metrics["models"]["cnn"]["operating_points"][0]
     lines = [
         f"Test audio: {kind}. Drone-free audio: {point['false_alarms']['hours']:.2f} h of test, "
-        f"{point['validation']['hours']:.2f} h of validation for choosing thresholds.",
+        f"{point['validation']['hours']:.2f} h of validation for choosing thresholds "
+        f"({', '.join(metrics['thresholds_from'])}).",
         "",
         "| Metric (95% interval) | CNN | Baseline |",
         "| --- | --- | --- |",
@@ -105,6 +110,20 @@ def markdown(metrics: dict[str, Any]) -> str:
     def row(name: str, cells: list[str]) -> None:
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
 
+    lowest = f"{models[0]['operating_points'][0]['target_per_hour']:g}"
+    if len(models[0]["by_source"]) > 1:
+        for source, first in models[0]["by_source"].items():
+            entries = [m["by_source"][source] for m in models]
+            if first["drones"]:
+                row(
+                    f"Recordings detected in {source}, goal {lowest}/h",
+                    [f"{e['drones']['detected']}/{e['drones']['recordings']}" for e in entries],
+                )
+            if first["average_precision"] is not None:
+                row(
+                    f"ROC AUC inside {source}, windows",
+                    [f"{e['roc_auc']:.3f}" for e in entries],
+                )
     row(
         "Average precision, windows",
         [
@@ -136,6 +155,16 @@ def markdown(metrics: dict[str, Any]) -> str:
                 for p in points
             ],
         )
+    if own := models[0]["own_threshold"]:
+        fa, clean = own["false_alarms"], own["clean"]
+        row(
+            "Test false alarms per hour, threshold stored with the model",
+            [f"{fa['per_hour']:.1f} ({_span(fa['low'], fa['high'], 1)})", "not stored"],
+        )
+        row(
+            "Recordings detected, threshold stored with the model",
+            [f"{clean['detected']}/{clean['recordings']}", "not stored"],
+        )
     for level in models[0]["operating_points"][0]["by_snr"]:
         cells = [m["operating_points"][0]["by_snr"][level] for m in models]
         row(
@@ -147,13 +176,20 @@ def markdown(metrics: dict[str, Any]) -> str:
         "Alarms from that noise without any drone",
         [f"{c['detected']}/{c['recordings']}" for c in alone],
     )
-    goal = f"{models[0]['operating_points'][0]['target_per_hour']:g}"
     for category in models[0]["hard_negatives"]:
         cells = [m["hard_negatives"][category] for m in models]
         row(
-            f"False alarms on {category}, goal {goal}/h",
-            [f"{c['false_alarms'][f'{float(goal)}']} in {c['hours']:.2f} h" for c in cells],
+            f"False alarms on {category}, goal {lowest}/h",
+            [f"{c['false_alarms'][f'{float(lowest)}']} in {c['hours']:.2f} h" for c in cells],
         )
+        if cells[0]["raised_alarm"]["recordings"]:
+            row(
+                f"Recordings of {category} that raise an alarm, goal {lowest}/h",
+                [
+                    f"{c['raised_alarm']['detected']}/{c['raised_alarm']['recordings']}"
+                    for c in cells
+                ],
+            )
     share = models[0]["windows"]
     drone_share = share["drone"] / (share["drone"] + share["other"])
     for name, key in (

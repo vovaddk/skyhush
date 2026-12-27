@@ -47,6 +47,12 @@ def _fetch(args: argparse.Namespace) -> None:
                     extract(target / remote.path, target / "extracted")
 
 
+def _prepare(args: argparse.Namespace) -> None:
+    from skyhush.data.prepare import prepare, summary
+
+    print(summary(prepare(args.raw, args.out)))
+
+
 def _train(args: argparse.Namespace) -> None:
     from skyhush.training import TrainConfig, train
 
@@ -127,6 +133,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=Path, default=Path("data/raw"))
     p.add_argument("--yes", action="store_true", help="really download")
     p.set_defaults(run_command=_fetch)
+
+    p = commands.add_parser("prepare", help="turn the downloaded datasets into one manifest")
+    p.add_argument("--raw", type=Path, default=Path("data/raw"))
+    p.add_argument("--out", type=Path, default=Path("data/field"))
+    p.set_defaults(run_command=_prepare)
 
     p = commands.add_parser("train", help="train the baseline and the CNN, export ONNX")
     p.add_argument("--manifest", type=Path, default=Path("data/synthetic/manifest.jsonl"))

@@ -49,15 +49,61 @@ def _recall(streams: Sequence[np.ndarray], gate: GateConfig) -> dict[str, Any]:
     }
 
 
+def _by_source(
+    store: AudioStore, scores: Sequence[np.ndarray], gate: GateConfig
+) -> dict[str, dict[str, Any]]:
+    """Results inside each dataset.
+
+    If one dataset holds only drones and another none, a model can score well by telling the
+    datasets apart. A score inside a dataset that has both classes rules that out. It does not rule
+    out other cues inside one recording session, such as the time of day.
+    """
+    result: dict[str, dict[str, Any]] = {}
+    for source in sorted({r.source for r in store.rows}):
+        members = [i for i, r in enumerate(store.rows) if r.source == source]
+        labels = {store.rows[i].label for i in members}
+        entry: dict[str, Any] = {"average_precision": None, "roc_auc": None, "drones": None}
+        if labels == {0, 1}:
+            s = np.concatenate([scores[i] for i in members])
+            y = np.repeat([store.rows[i].label for i in members], [len(scores[i]) for i in members])
+            entry["average_precision"] = average_precision(y, s)
+            entry["roc_auc"] = roc_auc(y, s)
+            entry["drone_share"] = float(y.mean())
+        if 1 in labels:
+            entry["drones"] = _recall([scores[i] for i in members if store.rows[i].label], gate)
+        result[source] = entry
+    return result
+
+
 def _thin(values: np.ndarray) -> list[float]:
     keep = np.unique(np.linspace(0, len(values) - 1, CURVE_POINTS).astype(int))
     return [round(float(v), 5) for v in values[keep]]
 
 
+def noise_sources(store: AudioStore, samples: int) -> list[int]:
+    """Drone-free recordings that can cover `samples` without being looped.
+
+    One second of noise on repeat is a steady texture, not a test of robustness. If nothing is long
+    enough, the longest recordings are used.
+    """
+    lengths = {i: len(store.audio(i)) for i in store.indices(0)}
+    needed = min(samples, max(lengths.values()))
+    return [i for i, n in lengths.items() if n >= needed]
+
+
 def evaluate_scorer(
-    scorer: Scorer, val: AudioStore, test: AudioStore, *, seed: int
+    scorer: Scorer,
+    val: AudioStore,
+    test: AudioStore,
+    *,
+    seed: int,
+    own_gate: GateConfig | None = None,
 ) -> dict[str, Any]:
-    """All numbers for one model. Thresholds come from `val`; `test` is only measured."""
+    """All numbers for one model. Thresholds come from `val`; `test` is only measured.
+
+    `own_gate` is the threshold stored with the model. It matters when the model was trained on
+    other data than `val` comes from: picking a new threshold on `val` is already a form of tuning.
+    """
     val_streams = [
         s for group in negative_streams(val, score_recordings(scorer, val)).values() for s in group
     ]
@@ -75,7 +121,7 @@ def evaluate_scorer(
     precision, recall, _ = pr_curve(y, s)
 
     # The same noise and offsets for every model and level, so only the level changes.
-    noise_ids = test.indices(0)
+    noise_ids = {i: noise_sources(test, len(test.audio(i))) for i in drones}
     at_snr: dict[int, list[np.ndarray]] = {}
     noise_only: list[np.ndarray] = []
     for level in SNR_LEVELS_DB:
@@ -83,7 +129,7 @@ def evaluate_scorer(
         mixed: list[np.ndarray] = []
         for i in drones:
             audio = test.audio(i)
-            noise = test.random_segment(rng, int(rng.choice(noise_ids)), len(audio))
+            noise = test.random_segment(rng, int(rng.choice(noise_ids[i])), len(audio))
             if level == SNR_LEVELS_DB[0]:
                 noise_only.append(score(scorer, frame(noise)))
             mixed.append(score(scorer, frame(mix_at_snr(audio, noise, level))))
@@ -121,10 +167,25 @@ def evaluate_scorer(
             }
             for target, gate in gates.items()
         ],
+        "own_threshold": None
+        if own_gate is None
+        else {
+            "enter_probability": sigmoid(own_gate.enter),
+            "false_alarms": {
+                **asdict(fa := false_alarms(negatives, own_gate)),
+                "per_hour": fa.per_hour,
+            },
+            "clean": _recall(drone_streams, own_gate),
+        },
+        "by_source": _by_source(test, scores, gates[TARGETS_PER_HOUR[0]]),
         "hard_negatives": {
             category: {
                 "hours": sum(len(s) for s in streams) * HOP_S / 3600,
                 "recordings": sum(1 for r in test.rows if r.label == 0 and r.category == category),
+                "raised_alarm": _recall(
+                    [scores[i] for i in test.indices(0) if test.rows[i].category == category],
+                    gates[TARGETS_PER_HOUR[0]],
+                ),
                 "false_alarms": {str(t): false_alarms(streams, g).count for t, g in gates.items()},
                 "windows_over_threshold": float(
                     np.mean(np.concatenate(streams) >= gates[TARGETS_PER_HOUR[0]].enter)
@@ -153,7 +214,13 @@ def evaluate(manifest: Path, run: Path, *, split: Split = "test", seed: int = 0)
         "evaluated_on": sorted({r.source for r in test.rows}),
         "synthetic": all(r.synthetic for r in test.rows),
         "split": split,
-        "models": {n: evaluate_scorer(s, val, test, seed=seed) for n, s in scorers.items()},
+        "thresholds_from": sorted({r.source for r in val.rows}),
+        "models": {
+            name: evaluate_scorer(
+                scorer, val, test, seed=seed, own_gate=card.gate if name == "cnn" else None
+            )
+            for name, scorer in scorers.items()
+        },
     }
     (run / f"metrics-{split}.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n"
