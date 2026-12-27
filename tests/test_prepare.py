@@ -134,3 +134,23 @@ def test_alarms_are_not_carried_from_one_short_clip_into_the_next(
     streams = negative_streams(store, scores)
     assert [len(s) for s in streams["traffic"]] == [3, 3, 3]
     assert [len(s) for s in streams["background"]] == [2]
+
+
+@pytest.mark.parametrize("key", ["group", "file"])
+def test_names_that_lead_out_of_the_folder_are_refused(raw: Path, tmp_path: Path, key: str) -> None:
+    base = raw / "itu-aris" / "extracted" / "set"
+    data = json.loads((base / "groups.json").read_text())
+    splits = json.loads((base / "splits" / "split_temporal.json").read_text())
+    changed = data["segments"][-1]
+    old = changed["file"]
+    if key == "file":
+        changed["file"] = "../../../../outside.wav"
+    else:
+        for segment in data["segments"]:
+            if segment["group"] == "drone_interval_00":
+                segment["group"] = "../../../../outside"
+    splits["assignment"][changed["file"]] = splits["assignment"][old]
+    (base / "groups.json").write_text(json.dumps(data))
+    (base / "splits" / "split_temporal.json").write_text(json.dumps(splits))
+    with pytest.raises(ValueError, match="leads out of"):
+        prepare(raw, tmp_path / "field")

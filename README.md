@@ -247,7 +247,7 @@ pipeline on a small synthetic set, and the Docker image, which has to raise an a
 
 Checked by hand, on one Windows 11 laptop:
 
-- Lint, formatting, strict type checking and 94 Python tests, on Python 3.12 and 3.13. Six
+- Lint, formatting, strict type checking and 96 Python tests, on Python 3.12 and 3.13. Six
   dashboard tests, its lint and its build.
 - The commands under "Try it" and the commands of the lint, test, pipeline and dashboard CI jobs, in
   a clean copy without build output, data or installed packages. The demo ran there without PyTorch.

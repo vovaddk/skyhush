@@ -83,7 +83,7 @@ def itu_aris(root: Path) -> Iterator[Clip]:
         names.sort()
         if len({splits[n] for n in names}) != 1:
             raise ValueError(f"the published split cuts through {group}")
-        pieces = [_read_int16(base / n) for n in names]
+        pieces = [_read_int16(_inside(base, n)) for n in names]
         if "/drone/" in names[0]:
             joined = resample(to_float(join_overlapping([p for p, _ in pieces])), pieces[0][1])
             yield Clip(group, joined, "itu-aris", group, "drone", splits[names[0]])
@@ -104,6 +104,14 @@ def join_overlapping(pieces: list[np.ndarray]) -> np.ndarray:
             raise ValueError("neighbouring segments do not overlap by half")
         parts.append(piece[len(previous) - half :])
     return np.concatenate(parts)
+
+
+def _inside(folder: Path, name: str) -> Path:
+    """`folder / name`, refused if a name from a downloaded file points outside the folder."""
+    path = (folder / name).resolve()
+    if not path.is_relative_to(folder.resolve()):
+        raise ValueError(f"name leads out of {folder}: {name}")
+    return path
 
 
 def _read_int16(path: Path) -> tuple[np.ndarray, int]:
@@ -161,14 +169,14 @@ def prepare(raw: Path, out: Path) -> list[Recording]:
     for source, reader in READERS.items():
         count = len(rows)
         for clip in reader(raw / source):
-            path = out / "audio" / source / f"{clip.name}.wav"
+            path = _inside(out / "audio" / source, f"{clip.name}.wav")
             # Same level for every file: microphone gain and the 16-bit floor must not tell the
             # datasets apart. The model scales each window anyway.
             peak = float(np.max(np.abs(clip.audio)))
             save_wav(path, clip.audio * (0.9 / max(peak, 1e-9)))
             rows.append(
                 Recording(
-                    path=path.relative_to(out).as_posix(),
+                    path=path.relative_to(out.resolve()).as_posix(),
                     source=source,
                     group=clip.group,
                     label=1 if clip.category == "drone" else 0,
